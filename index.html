@@ -1,93 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loura Lanches</title>
-<style>
-*{box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
-body{margin:0;background:#0f0f11;color:#fff;padding-bottom:265px}
-header{position:relative;background:radial-gradient(circle at top,#e60014,#7a000b);padding:42px 15px 15px;text-align:center;border-radius:0 0 25px 25px}
-.top-social{position:absolute;top:10px;left:12px;display:flex;gap:6px}
-.soc-btn{background:#00000055;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;text-decoration:none;border:1px solid #ffffff33}
-.info-box{background:#00000040;border:1px solid #ffffff22;border-radius:12px;padding:7px 12px;margin:8px auto 0;max-width:560px;font-size:11px;line-height:1.35;display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px}
-.btn{background:#FFC629;color:#111;padding:7px 14px;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
-.btn-qtd{background:#333;color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-weight:bold;cursor:pointer}
-main{max-width:850px;margin:auto;padding:15px}
-input,select{width:100%;padding:9px 14px;border-radius:20px;border:1px solid #333;background:#18181b;color:#fff;margin-bottom:8px;outline:none;font-size:13px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
-.tab{background:#18181b;color:#ccc;border:1px solid #333;padding:7px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px}
-.tab.active{background:#C90012;color:#fff;border-color:#C90012;font-weight:bold}
-.fds-gold{border-color:#FFC629;color:#FFC629}
-table{width:100%;border-collapse:collapse;background:#18181b;border-radius:15px;overflow:hidden;margin-bottom:20px}
-th{background:#C90012;text-align:left;padding:10px 14px;font-size:14px}
-td{padding:10px 14px;border-bottom:1px solid #252529;font-size:14px}
-.desc{font-size:11px;color:#aaa;display:block;margin-top:2px}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#18181bf8;border-top:2px solid #C90012;padding:10px 15px;z-index:99}
-.box{max-width:850px;margin:auto;display:flex;flex-direction:column;gap:6px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loura Lanches</title>
+  <style>
+    *{box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
+    body{margin:0;background:#0f0f11;color:#fff;padding-bottom:265px}
+    header{position:relative;background:radial-gradient(circle at top,#e60014,#7a000b);padding:42px 15px 15px;text-align:center;border-radius:0 0 25px 25px}
+    .top-social{position:absolute;top:10px;left:12px;display:flex;gap:6px}
+    .soc-btn{background:#00000055;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;text-decoration:none;border:1px solid #ffffff33}
+    .info-box{background:#00000040;border:1px solid #ffffff22;border-radius:12px;padding:7px 12px;margin:8px auto 0;max-width:560px;font-size:11px;line-height:1.35;display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px}
+    .btn{background:#FFC629;color:#111;padding:7px 14px;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
+    .btn-qtd{background:#333;color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-weight:bold;cursor:pointer}
+    main{max-width:850px;margin:auto;padding:15px}
+    input,select{width:100%;padding:9px 14px;border-radius:20px;border:1px solid #333;background:#18181b;color:#fff;margin-bottom:8px;outline:none;font-size:13px}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+    .tab{background:#18181b;color:#ccc;border:1px solid #333;padding:7px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px}
+    .tab.active{background:#C90012;color:#fff;border-color:#C90012;font-weight:bold}
+    .fds-gold{border-color:#FFC629;color:#FFC629}
+    table{width:100%;border-collapse:collapse;background:#18181b;border-radius:15px;overflow:hidden;margin-bottom:20px}
+    th{background:#C90012;text-align:left;padding:10px 14px;font-size:14px}
+    td{padding:10px 14px;border-bottom:1px solid #252529;font-size:14px}
+    .desc{font-size:11px;color:#aaa;display:block;margin-top:2px}
+    .cart{position:fixed;bottom:0;left:0;right:0;background:#18181bf8;border-top:2px solid #C90012;padding:10px 15px;z-index:99}
+    .box{max-width:850px;margin:auto;display:flex;flex-direction:column;gap:6px}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  </style>
 </head>
 <body>
-<header>
-<div class="top-social">
-<a href="https://wa.me" target="_blank" class="soc-btn">💬 (84) 9212-9285</a>
-<a href="https://instagram.com" target="_blank" class="soc-btn">📸 @louralanche.2020</a>
-</div>
-<h1 style="margin:0;font-size:22px">🍔 LOURA LANCHES</h1>
-<div class="info-box">
-<div style="text-align:left"><b>📲 WhatsApp:</b> Ter-Sex e Dom 19h-1h • Sáb 19h-2h</div>
-<div style="text-align:left"><b>🏪 Local:</b> Ter-Sex e Dom 19h-1h • Sáb 19h-2h</div>
-<div style="width:100%;color:#FFC629;font-weight:bold">⚠️ Não atendemos ligações, apenas WhatsApp  •  🛵 Taxa de entrega informada no WhatsApp</div>
-</div>
-</header>
-<main>
-<input id="q" placeholder="🔍 Buscar no cardápio..." onkeyup="render()">
-<div class="tabs">
-<button class="tab active" onclick="setCat('todos',this)">Todos</button>
-<button class="tab" onclick="setCat('san',this)">🍔 Sanduíches</button>
-<button class="tab" onclick="setCat('sal',this)">🥟 Salgados</button>
-<button class="tab" onclick="setCat('tap',this)">🌮 Tapiocas</button>
-<button class="tab" onclick="setCat('por',this)">🍲 Porções</button>
-<button class="tab" onclick="setCat('sob',this)">🍰 Sobremesas</button>
-<button class="tab" onclick="setCat('suc',this)">🥤 Sucos / Vitaminas</button>
-<button class="tab" onclick="setCat('beb',this)">🍾 Bebidas</button>
-<button class="tab" id="tab-fds" onclick="setCat('fds',this)">⭐ Final de Semana</button>
-</div>
-<table><thead><tr><th>Item</th><th>Preço</th><th style="text-align:center">Ação</th></tr></thead><tbody id="tb"></tbody></table>
-</main>
-<div class="cart" id="bar" style="display:none"><div class="box">
-<div class="row"><input id="cli" placeholder="👤 Seu nome" style="margin:0;flex:1"><input id="end" placeholder="📍 Endereço / Bairro (ou Retirada)" style="margin:0;flex:2"></div>
-<div class="row"><select id="pag" style="margin:0;flex:1" onchange="document.getElementById('pix-box').style.display=this.value=='Pix'?'flex':'none'"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select><input id="obs" placeholder="📝 Obs (sem cebola, troco...)" style="margin:0;flex:2"></div>
-<div id="pix-box" class="row" style="background:#252529;padding:6px 12px;border-radius:12px;font-size:12px"><span>🔑 Pix (Celular): <b>84999552071</b></span><button class="btn" style="padding:4px 10px;font-size:11px" onclick="navigator.clipboard.writeText('84999552071');this.innerText='Copiado! ✓'">Copiar Pix</button></div>
-<div class="row"><div><strong id="qtd" style="color:#FFC629"></strong> • <span id="tot"></span><small style="display:block;font-size:11px;color:#FFC629">🛵 Taxa de entrega informada no WhatsApp</small></div><div style="display:flex;gap:8px"><button class="tab" onclick="cart.clear();upd()">Limpar</button><button class="btn" onclick="zap()">Pedir no WhatsApp 📲</button></div></div>
-</div></div>
-<script>
-const raw=`TORRADA|Pão e queijo|6|san;MISTO QUENTE|Pão, queijo e presunto|7|san;SIMPLES|Carne, queijo, presunto e salada|12|san;X-FRANGO|Frango, queijo, presunto e salada|12|san;X-BURGUER|Carne, ovo, queijo, presunto e salada|13|san;X-BACON|Carne, queijo, presunto, bacon e salada|15|san;X-CHEDDAR|Carne, queijo, presunto, cheddar e salada|15|san;X-CALABRESA|Carne, queijo, presunto, calabresa e salada|15|san;COMPLETO|Carne, queijo, presunto, ovo, salsicha, frango e salada|18|san;TUDÃO|Carne, queijo, presunto, ovo, salsicha, bacon e salada|18|san;X-TUDO|Carne, queijo, presunto, ovo, salsicha, frango, calabresa e salada|20|san;X-TUDÃO|Carne, queijo, presunto, ovo, salsicha, frango, calabresa, bacon, cheddar e salada|27|san;COXINHA|Frango|6|sal;COXINHA|Carne de Sol|7|sal;ENROLADINHO|Salsicha|6|sal;ENROLADINHO|Queijo e presunto|8|sal;TORTA SALGADA||10|sal;PASTEL DE FORNO|Frango|7|sal;PIZZA|Queijo com Presunto, Calabresa, Frango|10|sal;CACHORRO QUENTE||7|sal;CACHORRO QUENTE|Misto|8|sal;FOLHEADO||10|sal;TAPIOCA - QUEIJO||5|tap;TAPIOCA - QUEIJO COM PRESUNTO||7|tap;TAPIOCA - QUEIJO COM OVO||7|tap;TAPIOCA - FRANGO||8|tap;TAPIOCA - FRANGO COM OVO||10|tap;TAPIOCA - FRANGO COM QUEIJO||10|tap;TAPIOCA - CALABRESA||10|tap;TAPIOCA - FRANGO, QUEIJO E PRESUNTO||11|tap;TAPIOCA - CALABRESA COM QUEIJO||12|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO E SALSICHA||12|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO E OVO||12|tap;TAPIOCA - CALABRESA, QUEIJO E FRANGO||14|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO, CALABRESA E OVO||15|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO, CALABRESA, OVO E SALSICHA||16|tap;LASANHA|Acompanha arroz e batata palha|20|por;CUSCUZ (R$ 14)|Frango desfiado, Carne de sol, Calabresa, Carne moída|14|por;CUSCUZ (R$ 16)|Frango desfiado, Carne de sol, Calabresa, Carne moída|16|por;PAVÊ||7|sob;BOLO DE CHOCOLATE||10|sob;SUCO - ACEROLA||5|suc;VITAMINA - ACEROLA||6|suc;SUCO - MANGABA||5|suc;VITAMINA - MANGABA||6|suc;SUCO - CAJÁ||5|suc;VITAMINA - CAJÁ||6|suc;SUCO - GOIABA||5|suc;VITAMINA - GOIABA||6|suc;SUCO - GRAVIOLA||5|suc;VITAMINA - GRAVIOLA||6|suc;SUCO - UVA||5|suc;VITAMINA - UVA||6|suc;ÁGUA||3|beb;REFRIGERANTE 200ml||3|beb;REFRIGERANTE LATA||6|beb;REFRIGERANTE 1L||10|beb;REFRIGERANTE 2L||16|beb;SOPA||12|fds;PANQUECA||12|fds;CARNE DE SOL COM MACAXEIRA||30|fds;FILÉ COM FRITAS||40|fds`;
-const itens=raw.split(';').map(r=>{const s=r.split('|');return{n:s.at(0),d:s.at(1),p:+s.at(2),c:s.at(3)}});
-let cat='todos',cart=new Map(),dia=new Date().getDay();
-if(dia===0||dia===6)document.getElementById('tab-fds').classList.add('fds-gold');
-function setCat(c,b){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render()}
-function render(){
-const t=document.getElementById('q').value.toLowerCase();
-document.getElementById('tb').innerHTML=itens.map((x,i)=>(cat=='todos'||x.c==cat)&&(x.n.toLowerCase().includes(t)||x.d.toLowerCase().includes(t))?`<tr><td><b>${x.n}</b>${x.d?`<span class="desc">${x.d}</span>`:''}</td><td>R$ ${x.p.toFixed(2).replace('.',',')}</td><td style="text-align:center">${cart.get(i)?`<button class="btn-qtd" onclick="alt(${i},-1)">-</button> <b style="margin:0 6px">${cart.get(i)}</b> <button class="btn-qtd" style="background:#FFC629;color:#111" onclick="alt(${i},1)">+</button>`:`<button class="btn" onclick="alt(${i},1)">+ Add</button>`}</td></tr>`:'').join('');
-}
-function alt(i,d){const v=(cart.get(i)||0)+d;v>0?cart.set(i,v):cart.delete(i);upd()}
-function upd(){
-render();const b=document.getElementById('bar');
-if(!cart.size){b.style.display='none';return}
-b.style.display='block';let q=0,tot=0;cart.forEach((v,i)=>{q+=v;tot+=itens.at(i).p*v});
-document.getElementById('qtd').innerText=q+(q==1?' item':' itens');document.getElementById('tot').innerText='Total: R$ '+tot.toFixed(2).replace('.',',');
-}
-function zap(){
-let msg="*PEDIDO - LOURA LANCHES* 🍔\n\n",tot=0,cli=document.getElementById('cli').value,end=document.getElementById('end').value,pag=document.getElementById('pag').value,obs=document.getElementById('obs').value;
-if(cli)msg+=`*Cliente:* ${cli}\n\n`;
-cart.forEach((v,i)=>{const x=itens.at(i);msg+=`▪️ ${v}x ${x.n}${x.d?` (${x.d})`:''}\n`;tot+=x.p*v});
-msg+=`\n*Total: R$ ${tot.toFixed(2).replace('.',',')}*\n*Pagamento:* ${pag}`;
-if(end)msg+=`\n*Entrega:* ${end}`;if(obs)msg+=`\n*Obs:* ${obs}`;
-window.open(`https://wa.me?text=${encodeURIComponent(msg)}`,'_blank');
-}
-render();
-</script>
-</body>
-</html>
+  <header>
+    <div class="top-social">
+      <a href="https://wa.me" target="_blank" class="soc-btn">💬 (84) 9212-9285</a>
+      <a href="https://instagram.com" target="_blank" class="soc-btn">📸 @louralanche.2020</a>
+    </div>
+    <h1 style="margin:0;font-size:22px">🍔 LOURA LANCHES</h1>
+    <div class="info-box">
+      <div style="text-align:left"><b>📲 WhatsApp:</b> Ter-Sex e Dom 19h-1h • Sáb 19h-2h</div>
+      <div style="text-align:left"><b>🏪 Local:</b> Ter-Sex e Dom 19h-1h • Sáb 19h-2h</div>
+      <div style="width:100%;color:#FFC629;font-weight:bold">⚠️ Não atendemos ligações, apenas WhatsApp • 🛵 Taxa de entrega informada no WhatsApp</div>
+    </div>
+  </header>
+
+  <main>
+    <input id="q" placeholder="🔍 Buscar no cardápio..." onkeyup="render()">
+    <div class="tabs">
+      <button class="tab active" onclick="setCat('todos',this)">Todos</button>
+      <button class="tab" onclick="setCat('san',this)">🍔 Sanduíches</button>
+      <button class="tab" onclick="setCat('sal',this)">🥟 Salgados</button>
+      <button class="tab" onclick="setCat('tap',this)">🌮 Tapiocas</button>
+      <button class="tab" onclick="setCat('por',this)">🍲 Porções</button>
+      <button class="tab" onclick="setCat('sob',this)">🍰 Sobremesas</button>
+      <button class="tab" onclick="setCat('suc',this)">🥤 Sucos / Vitaminas</button>
+      <button class="tab" onclick="setCat('beb',this)">🍾 Bebidas</button>
+      <button class="tab" id="tab-fds" onclick="setCat('fds',this)">⭐ Final de Semana</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Preço</th>
+          <th style="text-align:center">Ação</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </main>
+
+  <div class="cart" id="bar" style="display:none">
+    <div class="box">
+      <div class="row">
+        <input id="cli" placeholder="👤 Seu nome" style="margin:0;flex:1">
+        <input id="end" placeholder="📍 Endereço / Bairro (ou Retirada)" style="margin:0;flex:2">
+      </div>
+      <div class="row">
+        <select id="pag" style="margin:0;flex:1" onchange="document.getElementById('pix-box').style.display=this.value=='Pix'?'flex':'none'">
+          <option>Pix</option>
+          <option>Cartão</option>
+          <option>Dinheiro</option>
+        </select>
+        <input id="obs" placeholder="📝 Obs (sem cebola, troco...)" style="margin:0;flex:2">
+      </div>
+      <div id="pix-box" class="row" style="background:#252529;padding:6px 12px;border-radius:12px;font-size:12px">
+        <span>🔑 Pix (Celular): <b>84999552071</b></span>
+        <button class="btn" style="padding:4px 10px;font-size:11px" onclick="navigator.clipboard.writeText('84999552071');this.innerText='Copiado! ✓'">Copiar Pix</button>
+      </div>
+      <div class="row">
+        <div>
+          <strong id="qtd" style="color:#FFC629"></strong> • <span id="tot"></span>
+          <small style="display:block;font-size:11px;color:#FFC629">🛵 Taxa de entrega informada no WhatsApp</small>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="tab" onclick="cart.clear();upd()">Limpar</button>
+          <button class="btn" onclick="zap()">Pedir no WhatsApp 📲</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const foneWhatsApp = "558492129285"; // Número no formato: 55 + DDD + Número
+
+    const raw = `TORRADA|Pão e queijo|6|san;MISTO QUENTE|Pão, queijo e presunto|7|san;SIMPLES|Carne, queijo, presunto e salada|12|san;X-FRANGO|Frango, queijo, presunto e salada|12|san;X-BURGUER|Carne, ovo, queijo, presunto e salada|13|san;X-BACON|Carne, queijo, presunto, bacon e salada|15|san;X-CHEDDAR|Carne, queijo, presunto, cheddar e salada|15|san;X-CALABRESA|Carne, queijo, presunto, calabresa e salada|15|san;COMPLETO|Carne, queijo, presunto, ovo, salsicha, frango e salada|18|san;TUDÃO|Carne, queijo, presunto, ovo, salsicha, bacon e salada|18|san;X-TUDO|Carne, queijo, presunto, ovo, salsicha, frango, calabresa e salada|20|san;X-TUDÃO|Carne, queijo, presunto, ovo, salsicha, frango, calabresa, bacon, cheddar e salada|27|san;COXINHA|Frango|6|sal;COXINHA|Carne de Sol|7|sal;ENROLADINHO|Salsicha|6|sal;ENROLADINHO|Queijo e presunto|8|sal;TORTA SALGADA||10|sal;PASTEL DE FORNO|Frango|7|sal;PIZZA|Queijo com Presunto, Calabresa, Frango|10|sal;CACHORRO QUENTE||7|sal;CACHORRO QUENTE|Misto|8|sal;FOLHEADO||10|sal;TAPIOCA - QUEIJO||5|tap;TAPIOCA - QUEIJO COM PRESUNTO||7|tap;TAPIOCA - QUEIJO COM OVO||7|tap;TAPIOCA - FRANGO||8|tap;TAPIOCA - FRANGO COM OVO||10|tap;TAPIOCA - FRANGO COM QUEIJO||10|tap;TAPIOCA - CALABRESA||10|tap;TAPIOCA - FRANGO, QUEIJO E PRESUNTO||11|tap;TAPIOCA - CALABRESA COM QUEIJO||12|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO E SALSICHA||12|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO E OVO||12|tap;TAPIOCA - CALABRESA, QUEIJO E FRANGO||14|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO, CALABRESA E OVO||15|tap;TAPIOCA - FRANGO, QUEIJO, PRESUNTO, CALABRESA, OVO E SALSICHA||16|tap;LASANHA|Acompanha arroz e batata palha|20|por;CUSCUZ (R$ 14)|Frango desfiado, Carne de sol, Calabresa, Carne moída|14|por;CUSCUZ (R$ 16)|Frango desfiado, Carne de sol, Calabresa, Carne moída|16|por;PAVÊ||7|sob;BOLO DE CHOCOLATE||10|sob;SUCO - ACEROLA||5|suc;VITAMINA - ACEROLA||6|suc;SUCO - MANGABA||5|suc;VITAMINA - MANGABA||6|suc;SUCO - CAJÁ||5|suc;VITAMINA - CAJÁ||6|suc;SUCO - GOIABA||5|suc;VITAMINA - GOIABA||6|suc;SUCO - GRAVIOLA||5|suc;VITAMINA - GRAVIOLA||6|suc;SUCO - UVA||5|suc;VITAMINA - UVA||6|suc;ÁGUA||3|beb;REFRIGERANTE 200ml||3|beb;REFRIGERANTE LATA||6|beb;REFRIGERANTE 1L||10|beb;REFRIGERANTE 2L||16|beb;SOPA||12|fds;PANQUECA||12|fds;CARNE DE SOL COM MACAXEIRA||30|fds;FILÉ COM FRITAS||40|fds`;
+
+    const itens = raw.split(';').map(r => {
+      const s = r.split('|');
+      return { n: s[0], d: s[1], p: +s[2], c: s[3] };
+    });
+
+    let cat = 'todos', cart = new Map(), dia = new Date().getDay();
+    if (dia === 0 || dia === 6) document.getElementById('tab-fds').classList.add('fds-gold');
+
+    function setCat(c, b) {
+      cat = c;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      b.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const t = document.getElementById('q').value.toLowerCase();
+      document.getElementById('tb').innerHTML = itens.map((x, i) =>
+        (cat == 'todos' || x.c == cat) && (x.n.toLowerCase().includes(t) || x.d.toLowerCase().includes(t))
+          ? `<tr>
+              <td><b>${x.n}</b>${x.d ? `<span class="desc">${x.d}</span>` : ''}</td>
+              <td>R$ ${x.p.toFixed(2).replace('.', ',')}</td>
+              <td style="text-align:center">${
+                cart.get(i)
+                  ? `<button class="btn-qtd" onclick="alt(${i},-1)">−</button><b style="margin:0 6px">${cart.get(i)}</b><button class="btn-qtd" style="background:#FFC629;color:#111" onclick="alt(${i},1)">+</button>`
+                  : `<button class="btn" onclick="alt(${i},1)">+ Add</button>`
+              }</td>
+            </tr>`
+          : ''
+      ).join('');
+    }
+
+    function alt(i, d) {
+      const v = (cart.get(i) || 0) + d;
+      v > 0 ? cart.set(i, v) : cart.delete(i);
+      upd();
+    }
+
+    function upd() {
+      render();
+      const b = document.getElementById('bar');
+      if (!cart.size) { b.style.display = 'none'; return; }
+      b.style.display = 'block';
+      let q = 0, tot = 0;
+      cart.forEach((v, i) => { q += v; tot += itens[i].p * v; });
+      document.getElementById('qtd').innerText = q + (q == 1 ? ' item' : ' itens');
